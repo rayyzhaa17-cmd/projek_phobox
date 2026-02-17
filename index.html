@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photobooth</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+<div class="light light1"></div>
+<div class="light light2"></div>
+
+<div class="background-overlay"></div>
+
+<!-- START SCREEN -->
+<section id="start" class="screen active">
+  <div class="card-container">
+    <h1 class="title">
+      Welcome To Website PhotoBox
+    </h1>
+
+    <button class="btn main-btn" onclick="goPayment()">
+      Klik Untuk Bergaya!
+    </button>
+    <h2>Directed By: Leon</h2>
+    
+  </div>
+  
+</section>
+
+<!-- PAYMENT SCREEN -->
+<section id="payment" class="screen">
+  <button class="back" onclick="goStart()">←</button>
+
+  <div class="card-container">
+    <h2 class="subtitle">Select Your Payment Method</h2>
+
+    <div class="payment-container">
+
+  <div class="payment-card" onclick="show('voucher')">
+    <div class="icon">🎟️</div>
+    <div class="title">VOUCHER</div>
+    <div class="desc">Kode dari crew</div>
+  </div>
+
+  <div class="payment-card" onclick="show('qris')">
+    <div class="icon">📱</div>
+    <div class="title">QRIS</div>
+    <div class="desc">Scan untuk bayar</div>
+  </div>
+
+</div>
+
+  </div>
+</section>
+
+<!-- VOUCHER SCREEN -->
+<section id="voucher" class="screen">
+  <button class="back" onclick="goPayment()">←</button>
+
+  <div class="card-container">
+    <h2 class="subtitle">Masukkan Kode Voucher</h2>
+
+    <div class="voucher-box">
+      <input 
+        id="voucherInput"
+        maxlength="6"
+        autocomplete="off"
+        autofocus
+        placeholder="------"
+      >
+    </div>
+
+    <p id="voucherMsg" class="message"></p>
+  </div>
+</section>
+
+<!-- QRIS SCREEN -->
+<section id="qris" class="screen">
+  <button class="back" onclick="goPayment()">←</button>
+
+  <div class="card-container">
+    <h2 class="subtitle">Scan QRIS</h2>
+
+    <img src="qris.png" class="qris">
+      <br>`
+    <button class="btn" onclick="confirmQR()">DONE</button>
+  </div>
+</section>
+
+<!-- READY SCREEN -->
+<section id="ready" class="screen">
+  <video id="previewVideo" autoplay playsinline></video>
+
+  <div class="ready-overlay">
+    <h2>Siap untuk foto?</h2>
+    <button class="btn main-btn" onclick="startPhotoSession()">
+      MULAI SESI FOTO
+    </button>
+  </div>
+</section>
+
+
+
+<!-- CAMERA SCREEN -->
+<section id="cameraScreen" class="screen">
+  <div id="flash"></div>
+
+  <video id="video" autoplay playsinline></video>
+
+  <div class="photo-frame">
+    <div id="leftFrame" class="frame-side"></div>
+    <div id="rightFrame" class="frame-side"></div>
+  </div>
+<button id="doneBtn" class="btn main-btn"4
+        style="display:none; position:absolute; bottom:40px;">
+  DONE
+</button>
+
+  <div id="countdown"></div>
+</section>
+
+
+<!-- PROCESSING SCREEN -->
+<section id="processing" class="screen">
+  <div class="card-container">
+    <h2 class="processing-text">Processing Your Photos...</h2>
+  </div>
+</section>
+
+<!-- RESULT SCREEN -->
+<section id="result" class="screen">
+  <div class="card-container">
+    <h2 class="subtitle">Your Photos</h2>
+    <div id="photos"></div>
+    <br>
+    <button class="btn main-btn" onclick="downloadStrip()">
+  DOWNLOAD STRIP
+</button>
+
+  </div>
+</section>
+
+<script src="script.js"></script>
+<audio id="shutterSound" src="shutter.mp3" preload="auto"></audio>
+
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-floating">
+  <a href="https://wa.me/6287733666521" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA">
+    <span>Hubungi Developer</span>
+  </a>
+</div>
+
+</body>
+</html>
